@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **Track 5 counted retail-choice customers twice.** `customers_per_mile()`
+  summed EIA-861 Sales to Ultimate Customers Parts A, B and C. In the 2022 file
+  Part B (energy-only, reported by the supplier) carries exactly the customers
+  of Part C (delivery-only, reported by the wires utility) in all 20 states
+  where either appears, 15,423,554 each, so every retail-choice customer was
+  counted twice. Part D (Texas retail bundled, 7,769,695 customers, present only
+  in Texas, where B and C are empty) was left out. Summing A, C and D counts
+  each customer once: 160,161,776 US customers rather than 167,815,635, and
+  29.1 rather than 30.5 customers per line mile. Every breakeven in the sweep
+  rises by the same 4.8%; the headline case (99.6% benefit, central cost and
+  value of lost load) moves from 1,633 to 1,711 min/yr, still about ten times
+  the median 2022 utility. The case-study versus econometric ratio and the
+  density sweep do not depend on the national count and are unchanged. A test
+  now checks the parts against the data file.
+
 ## v1.3.0 (2026-10)
 
 The assumption under every model-implied number here, that daily SAIDI is

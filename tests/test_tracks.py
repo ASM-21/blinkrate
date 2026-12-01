@@ -236,10 +236,48 @@ def test_track4_is_marked_blocked():
 def test_track5_breakeven_is_far_above_observed():
     t5 = _results("track5_undergrounding")
     be = t5["breakeven"]["case_study_high|cost_central|voll_central"]
-    assert be["breakeven_saidi_min_per_yr"] == pytest.approx(1633, abs=2)
+    assert be["breakeven_saidi_min_per_yr"] == pytest.approx(1711, abs=2)
     assert be["breakeven_saidi_min_per_yr"] > 8 * t5["observed_median_saidi_with_2022"]
     assert t5["customers_per_mile"]["national_customers_per_mile"] == pytest.approx(
-        30.5, abs=0.05)
+        29.1, abs=0.05)
+
+
+def _sales_customers_by_state_and_part() -> pd.DataFrame:
+    s = pd.read_excel(ingest.DATA_DIR / "Sales_Ult_Cust_2022.xlsx", sheet_name=0,
+                      header=None, skiprows=3, dtype=str)
+    cust = sum(ingest._to_num(s[c]).fillna(0) for c in (11, 14, 17, 20))
+    return (pd.DataFrame({"state": s.iloc[:, 6].astype(str).str.strip(),
+                          "part": s.iloc[:, 3].astype(str).str.strip(),
+                          "customers": cust})
+            .pivot_table(index="state", columns="part", values="customers",
+                         aggfunc="sum", fill_value=0.0))
+
+
+def test_track5_counts_each_customer_once():
+    """Regression: the customer count once summed Parts A, B and C.
+
+    In EIA-861 Sales to Ultimate Customers, a retail-choice customer is reported
+    twice, by the supplier under Part B (energy-only) and by the wires utility
+    under Part C (delivery-only), so A + B + C double counts every one of them
+    and also misses Part D, Texas retail bundled service, the only record of
+    most ERCOT customers. That overstated national customers per mile by about
+    5% and understated every breakeven by the same factor.
+    """
+    p = _sales_customers_by_state_and_part()
+    # B repeats C state by state, so including both double counts.
+    assert p["B"].sum() > 0
+    assert (p["B"] == p["C"]).all()
+    # D sits only where B and C are empty, so it duplicates neither.
+    d_states = p.index[p["D"] > 0]
+    assert len(d_states) > 0
+    assert (p.loc[d_states, ["B", "C"]] == 0).all().all()
+
+    assert set(track5_undergrounding.CUSTOMER_PARTS) == {"A", "C", "D"}
+    cpm = track5_undergrounding.customers_per_mile()
+    once = float(p[["A", "C", "D"]].to_numpy().sum())
+    assert cpm["total_us_customers_2022"] == pytest.approx(once, abs=0.5)
+    double_counted = float(p[["A", "B", "C"]].to_numpy().sum())
+    assert cpm["total_us_customers_2022"] != pytest.approx(double_counted, rel=1e-3)
 
 
 def test_track5_density_is_what_decides_it():

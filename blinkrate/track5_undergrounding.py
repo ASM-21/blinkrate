@@ -69,6 +69,12 @@ PARAMS = {
 }
 
 
+# EIA-861 Sales to Ultimate Customers parts that, taken together, count each
+# customer exactly once: A bundled, C delivery-only, D Texas retail bundled.
+# Part B (energy-only) repeats Part C's customers and is left out.
+CUSTOMER_PARTS = ("A", "C", "D")
+
+
 def customers_per_mile() -> dict:
     """Derived from this repo's own data rather than assumed.
 
@@ -76,11 +82,19 @@ def customers_per_mile() -> dict:
     2022; line miles are the national EEI figure. The result is a national
     average and hides an enormous urban/rural spread, which is why the sweep
     below runs across densities instead of using one number.
+
+    Each customer is counted once. In retail-choice states the same customer
+    appears twice in this file: under Part B (energy-only, reported by the
+    supplier) and Part C (delivery-only, reported by the wires utility), and
+    the two parts carry identical customer totals. Part D is bundled service
+    sold by Texas retail providers, whose wires utilities file no Part C row,
+    so it is the only record of those customers. Summing A, C and D counts
+    every customer once, by the entity that delivers or bundles their power.
     """
     s = pd.read_excel(ingest.DATA_DIR / "Sales_Ult_Cust_2022.xlsx", sheet_name=0,
                       header=None, skiprows=3, dtype=str)
     part = s.iloc[:, 3].astype(str).str.strip()
-    cust = sum(ingest._to_num(s.loc[part.isin(["A", "B", "C"]), c]).fillna(0)
+    cust = sum(ingest._to_num(s.loc[part.isin(CUSTOMER_PARTS), c]).fillna(0)
                for c in (11, 14, 17, 20))
     total = float(cust.sum())
     miles = PARAMS["us_distribution_line_miles"]["value"]
