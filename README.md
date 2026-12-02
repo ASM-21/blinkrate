@@ -75,7 +75,7 @@ that fails on drift.
 ```bash
 pip install -e .
 python -m blinkrate.run_all      # writes results/ and figures/
-pytest                           # 134 tests
+pytest                           # 135 tests
 python tools/check_claims.py     # every quoted figure recomputed
 python tools/utility_profile.py --name "Commonwealth Edison" --figure
 python tools/utility_profile.py --pair 200 120 --tails   # any filed pair

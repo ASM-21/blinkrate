@@ -532,10 +532,10 @@ utility-year reports 58.8% of its raw outage minutes.
 
 **Undergrounding misses breakeven by an order of magnitude at average density.**
 A payback model, not a measurement, with parameters sourced inline. At the
-national average of **30.5 customers per** line mile, $3.8M per circuit mile,
+national average of **29.1 customers per** line mile, $3.8M per circuit mile,
 $370.2 per customer-hour, 30-year life at 7%, and the *most favourable* published
 reliability benefit (99.6%), the baseline SAIDI needed to break even is
-**1,633 min/yr**. The median 2022 utility reports 173.7. Substituting the
+**1,711 min/yr**. The median 2022 utility reports 173.7. Substituting the
 econometric estimate for the case-study one moves breakeven by 7.3x: the two
 literatures disagree by more than any parameter in the model. Density decides it:
 at 400 customers per mile breakeven falls to 125 min/yr, below the national

@@ -36,145 +36,145 @@
   },
   "breakeven": {
     "case_study_high|cost_central|voll_central": {
-      "breakeven_saidi_min_per_yr": 1633.16904,
-      "n_above": 22,
-      "share_of_2022_utilities_above": 0.0248587571
+      "breakeven_saidi_min_per_yr": 1711.21541,
+      "n_above": 21,
+      "share_of_2022_utilities_above": 0.0237288136
     },
     "case_study_high|cost_central|voll_high": {
-      "breakeven_saidi_min_per_yr": 755.748971,
-      "n_above": 86,
-      "share_of_2022_utilities_above": 0.0971751412
+      "breakeven_saidi_min_per_yr": 791.86493,
+      "n_above": 84,
+      "share_of_2022_utilities_above": 0.0949152542
     },
     "case_study_high|cost_central|voll_low": {
-      "breakeven_saidi_min_per_yr": 4030.66118,
+      "breakeven_saidi_min_per_yr": 4223.27962,
       "n_above": 6,
       "share_of_2022_utilities_above": 0.00677966102
     },
     "case_study_high|cost_high|voll_central": {
-      "breakeven_saidi_min_per_yr": 5587.15723,
+      "breakeven_saidi_min_per_yr": 5854.15797,
       "n_above": 5,
       "share_of_2022_utilities_above": 0.00564971751
     },
     "case_study_high|cost_high|voll_high": {
-      "breakeven_saidi_min_per_yr": 2585.45701,
-      "n_above": 9,
-      "share_of_2022_utilities_above": 0.0101694915
+      "breakeven_saidi_min_per_yr": 2709.0116,
+      "n_above": 8,
+      "share_of_2022_utilities_above": 0.00903954802
     },
     "case_study_high|cost_high|voll_low": {
-      "breakeven_saidi_min_per_yr": 13789.104,
+      "breakeven_saidi_min_per_yr": 14448.0619,
       "n_above": 0,
       "share_of_2022_utilities_above": 0.0
     },
     "case_study_high|cost_low|voll_central": {
-      "breakeven_saidi_min_per_yr": 257.868795,
-      "n_above": 317,
-      "share_of_2022_utilities_above": 0.35819209
+      "breakeven_saidi_min_per_yr": 270.191906,
+      "n_above": 302,
+      "share_of_2022_utilities_above": 0.341242938
     },
     "case_study_high|cost_low|voll_high": {
-      "breakeven_saidi_min_per_yr": 119.328785,
-      "n_above": 570,
-      "share_of_2022_utilities_above": 0.644067797
+      "breakeven_saidi_min_per_yr": 125.031305,
+      "n_above": 549,
+      "share_of_2022_utilities_above": 0.620338983
     },
     "case_study_high|cost_low|voll_low": {
-      "breakeven_saidi_min_per_yr": 636.420186,
-      "n_above": 116,
-      "share_of_2022_utilities_above": 0.131073446
+      "breakeven_saidi_min_per_yr": 666.833625,
+      "n_above": 107,
+      "share_of_2022_utilities_above": 0.120903955
     },
     "case_study_low|cost_central|voll_central": {
-      "breakeven_saidi_min_per_yr": 2228.26899,
+      "breakeven_saidi_min_per_yr": 2334.75417,
       "n_above": 11,
       "share_of_2022_utilities_above": 0.0124293785
     },
     "case_study_low|cost_central|voll_high": {
-      "breakeven_saidi_min_per_yr": 1031.13147,
-      "n_above": 52,
-      "share_of_2022_utilities_above": 0.0587570621
+      "breakeven_saidi_min_per_yr": 1080.40749,
+      "n_above": 46,
+      "share_of_2022_utilities_above": 0.0519774011
     },
     "case_study_low|cost_central|voll_low": {
-      "breakeven_saidi_min_per_yr": 5499.36786,
+      "breakeven_saidi_min_per_yr": 5762.1733,
       "n_above": 5,
       "share_of_2022_utilities_above": 0.00564971751
     },
     "case_study_low|cost_high|voll_central": {
-      "breakeven_saidi_min_per_yr": 7623.02548,
+      "breakeven_saidi_min_per_yr": 7987.3169,
       "n_above": 4,
       "share_of_2022_utilities_above": 0.00451977401
     },
     "case_study_low|cost_high|voll_high": {
-      "breakeven_saidi_min_per_yr": 3527.55504,
-      "n_above": 7,
-      "share_of_2022_utilities_above": 0.00790960452
+      "breakeven_saidi_min_per_yr": 3696.1309,
+      "n_above": 6,
+      "share_of_2022_utilities_above": 0.00677966102
     },
     "case_study_low|cost_high|voll_low": {
-      "breakeven_saidi_min_per_yr": 18813.6269,
+      "breakeven_saidi_min_per_yr": 19712.6981,
       "n_above": 0,
       "share_of_2022_utilities_above": 0.0
     },
     "case_study_low|cost_low|voll_central": {
-      "breakeven_saidi_min_per_yr": 351.831945,
-      "n_above": 227,
-      "share_of_2022_utilities_above": 0.256497175
+      "breakeven_saidi_min_per_yr": 368.645396,
+      "n_above": 220,
+      "share_of_2022_utilities_above": 0.248587571
     },
     "case_study_low|cost_low|voll_high": {
-      "breakeven_saidi_min_per_yr": 162.810233,
-      "n_above": 463,
-      "share_of_2022_utilities_above": 0.523163842
+      "breakeven_saidi_min_per_yr": 170.590657,
+      "n_above": 449,
+      "share_of_2022_utilities_above": 0.507344633
     },
     "case_study_low|cost_low|voll_low": {
-      "breakeven_saidi_min_per_yr": 868.32124,
-      "n_above": 69,
-      "share_of_2022_utilities_above": 0.0779661017
+      "breakeven_saidi_min_per_yr": 909.816836,
+      "n_above": 65,
+      "share_of_2022_utilities_above": 0.0734463277
     },
     "econometric|cost_central|voll_central": {
-      "breakeven_saidi_min_per_yr": 16266.3636,
+      "breakeven_saidi_min_per_yr": 17043.7055,
       "n_above": 0,
       "share_of_2022_utilities_above": 0.0
     },
     "econometric|cost_central|voll_high": {
-      "breakeven_saidi_min_per_yr": 7527.25975,
+      "breakeven_saidi_min_per_yr": 7886.9747,
       "n_above": 4,
       "share_of_2022_utilities_above": 0.00451977401
     },
     "econometric|cost_central|voll_low": {
-      "breakeven_saidi_min_per_yr": 40145.3853,
+      "breakeven_saidi_min_per_yr": 42063.8651,
       "n_above": 0,
       "share_of_2022_utilities_above": 0.0
     },
     "econometric|cost_high|voll_central": {
-      "breakeven_saidi_min_per_yr": 55648.086,
+      "breakeven_saidi_min_per_yr": 58307.4134,
       "n_above": 0,
       "share_of_2022_utilities_above": 0.0
     },
     "econometric|cost_high|voll_high": {
-      "breakeven_saidi_min_per_yr": 25751.1518,
+      "breakeven_saidi_min_per_yr": 26981.7555,
       "n_above": 0,
       "share_of_2022_utilities_above": 0.0
     },
     "econometric|cost_high|voll_low": {
-      "breakeven_saidi_min_per_yr": 137339.476,
+      "breakeven_saidi_min_per_yr": 143902.696,
       "n_above": 0,
       "share_of_2022_utilities_above": 0.0
     },
     "econometric|cost_low|voll_central": {
-      "breakeven_saidi_min_per_yr": 2568.3732,
-      "n_above": 10,
-      "share_of_2022_utilities_above": 0.011299435
+      "breakeven_saidi_min_per_yr": 2691.11139,
+      "n_above": 8,
+      "share_of_2022_utilities_above": 0.00903954802
     },
     "econometric|cost_low|voll_high": {
-      "breakeven_saidi_min_per_yr": 1188.5147,
-      "n_above": 39,
-      "share_of_2022_utilities_above": 0.0440677966
+      "breakeven_saidi_min_per_yr": 1245.31179,
+      "n_above": 35,
+      "share_of_2022_utilities_above": 0.0395480226
     },
     "econometric|cost_low|voll_low": {
-      "breakeven_saidi_min_per_yr": 6338.74505,
+      "breakeven_saidi_min_per_yr": 6641.6629,
       "n_above": 5,
       "share_of_2022_utilities_above": 0.00564971751
     }
   },
   "customers_per_mile": {
     "line_miles": 5500000,
-    "national_customers_per_mile": 30.5119336,
-    "total_us_customers_2022": 167815635.0
+    "national_customers_per_mile": 29.1203229,
+    "total_us_customers_2022": 160161776.0
   },
   "density_sweep": {
     "case_study_high": {
