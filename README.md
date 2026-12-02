@@ -5,9 +5,9 @@
 **How much of a US utility's reported reliability number is the measurement rule
 rather than the grid?**
 
-> **Independent personal project.** Not affiliated with, reviewed by, or
-> produced on behalf of PPL Electric Utilities or any employer, and not produced
-> on employer time or systems. It uses only public data: EIA Form 861, which is
+> **Independent personal project.** This is independent personal work, done on
+> my own time. It is not connected to my employer and uses no employer data,
+> information or resources. It uses only public data: EIA Form 861, which is
 > a US federal government work in the public domain, plus published literature
 > parameters. It contains no non-public, proprietary, customer, or
 > utility-internal data of any kind.
