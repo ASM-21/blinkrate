@@ -368,8 +368,9 @@ def claims() -> list[tuple[str, float, float]]:
 # make a true statement into a false one, and nothing else would notice.
 REQUIRED_DISCLAIMER = [
     "Independent personal project",
-    "not affiliated with, reviewed by, or",
-    "produced on behalf of PPL Electric Utilities",
+    "independent personal work, done on my own time",
+    "not connected to my employer",
+    "uses no employer data, information or resources",
     "no non-public, proprietary, customer, or",
 ]
 

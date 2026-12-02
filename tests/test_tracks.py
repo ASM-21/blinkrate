@@ -638,20 +638,26 @@ def test_claims_guard_protects_disclaimer_and_prior_art(corruption, expect,
     assert expect in r.stdout.lower()
 
 
-def test_employer_is_not_a_worked_example():
-    """A repository that disclaims employer affiliation must not use that
-    employer as its headline example. Caught in a sibling repo where the
-    employer was named five times in exactly that position."""
+# The employer is never written in this repository, not even here. These tests
+# recognise it by the SHA-256 of its upper-cased short name, so the guard keeps
+# working without the guard itself naming anyone.
+_EMPLOYER_SHA256 = "cd23052ed4265b148e1d8c14f842d150d348fcd3a52ee838872651cc8ad8520c"
+
+
+def _names_employer(text: str) -> bool:
+    import hashlib
     import re
+    return any(hashlib.sha256(w.upper().encode()).hexdigest() == _EMPLOYER_SHA256
+               for w in set(re.findall(r"\b[A-Za-z]{2,6}\b", text)))
+
+
+def test_employer_is_not_named_in_prose():
+    """The disclaimer says the work is not connected to the author's employer,
+    so no prose file names that employer at all, the disclaimer included.
+    Whole words only: an earlier substring count failed on "supply"."""
     for name in PROSE_FILES:
-        # "ppl" is a substring of "supply", so match the name with word
-        # boundaries rather than counting letters. The first version of this
-        # test counted substrings and failed on the word "supply".
-        hits = len(re.findall(r"\bPPL\b", (ROOT / name).read_text()))
-        if name == "README.md":
-            assert hits == 1, "PPL should appear only in the independence disclaimer"
-        else:
-            assert hits == 0, f"{name} names the employer"
+        assert not _names_employer((ROOT / name).read_text()), \
+            f"{name} names the employer"
 
 
 def test_employer_is_not_a_worked_example_in_code_either():
@@ -662,18 +668,17 @@ def test_employer_is_not_a_worked_example_in_code_either():
     here, so this file can scan itself."""
     import re
     df = ingest.analysis_sample()
-    ids = {str(int(i)) for i in df.loc[
-        df["utility_name"].str.contains(r"\bPPL\b", regex=True), "utility_id"]}
+    ids = {str(int(i)) for i, name in zip(df["utility_id"], df["utility_name"])
+           if _names_employer(str(name))}
     assert ids, "no employer id found, so the scan below would pass vacuously"
-    code = [p for p in (ROOT / "tools").glob("*.py") if p.name != "check_claims.py"]
+    code = sorted((ROOT / "tools").glob("*.py"))
     code += sorted((ROOT / "blinkrate").rglob("*.py"))
     code += sorted((ROOT / "tests").glob("*.py"))
     for path in code:
         text = path.read_text()
         for i in ids:
             assert not re.search(rf"\b{i}\b", text), f"{path.name} uses the id {i}"
-        if path.parent.name != "tests":  # tests name it in their own messages
-            assert not re.search(r"\bPPL\b", text), f"{path.name} names the employer"
+        assert not _names_employer(text), f"{path.name} names the employer"
 
 
 def test_stated_falsification_criterion_is_actually_run():
