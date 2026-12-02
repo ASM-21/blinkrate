@@ -2,6 +2,8 @@
 
 [![ci](https://github.com/ASM-21/blinkrate/actions/workflows/ci.yml/badge.svg)](https://github.com/ASM-21/blinkrate/actions/workflows/ci.yml)
 
+**Rule tested:** SAIDI ranks how reliable a utility is. **Verdict: Narrower than claimed.**
+
 **How much of a US utility's reported reliability number is the measurement rule
 rather than the grid?**
 
