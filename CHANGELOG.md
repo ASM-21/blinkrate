@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v1.4.0 (2026-12)
+
 ### Fixed
 
 - **Track 5 counted retail-choice customers twice.** `customers_per_mile()`
