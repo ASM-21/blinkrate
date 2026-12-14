@@ -1,6 +1,7 @@
 # blinkrate
 
 [![ci](https://github.com/ASM-21/blinkrate/actions/workflows/ci.yml/badge.svg)](https://github.com/ASM-21/blinkrate/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/1422632464.svg)](https://zenodo.org/badge/latest-doi/1422632464)
 
 **Rule tested:** SAIDI ranks how reliable a utility is. **Verdict: Narrower than claimed.**
 
